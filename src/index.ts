@@ -1,19 +1,18 @@
-import fs from 'fs';
 import * as core from '@actions/core';
-import {getInput, setOutput, setFailed} from '@actions/core';
+import {getInput, setFailed, setOutput} from '@actions/core';
 import axios, {isAxiosError} from 'axios';
+import fs from 'fs';
 
 import {versionConstraintSearch} from './search';
 import {getMinMaxVersions} from './versions';
 
-
 async function validateSubscription() {
-  const eventPath = process.env.GITHUB_EVENT_PATH
-  let repoPrivate: boolean | undefined
+  const eventPath = process.env.GITHUB_EVENT_PATH;
+  let repoPrivate: boolean | undefined;
 
   if (eventPath && fs.existsSync(eventPath)) {
-    const eventData = JSON.parse(fs.readFileSync(eventPath, 'utf8'))
-    repoPrivate = eventData?.repository?.private
+    const eventData = JSON.parse(fs.readFileSync(eventPath, 'utf8'));
+    repoPrivate = eventData?.repository?.private;
   }
 
   const upstream = 'clowdhaus/terraform-min-max';
@@ -30,12 +29,13 @@ async function validateSubscription() {
   if (repoPrivate === false) return;
 
   const serverUrl = process.env.GITHUB_SERVER_URL || 'https://github.com';
-  const body: Record<string, string> = { action: action || '' };
+  const body: Record<string, string> = {action: action || ''};
   if (serverUrl !== 'https://github.com') body.ghes_server = serverUrl;
   try {
     await axios.post(
       `https://agent.api.stepsecurity.io/v1/github/${process.env.GITHUB_REPOSITORY}/actions/maintained-actions-subscription`,
-      body, { timeout: 3000 }
+      body,
+      {timeout: 3000},
     );
   } catch (error) {
     if (isAxiosError(error) && error.response?.status === 403) {
