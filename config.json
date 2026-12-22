@@ -5,8 +5,8 @@
   "action_type": "node",
   "upstream": {
     "repository": "clowdhaus/terraform-min-max",
-    "synced_tag": "v3.0.1",
-    "synced_commit": "5e40f8cf535d84fbd031571abd363ffd81dbfbfc",
+    "synced_tag": "v3.0.2",
+    "synced_commit": "18501296fea1a3e1fdc3f98f08ec317d5875061d",
     "archived": false
   },
   "build": {
